@@ -1,0 +1,13 @@
+profile,task,seed,tokens,decode_tps,wall_seconds,acceptance
+balanced,chat,91,320,94.62,3.541,0.298
+balanced,code,91,600,125.15,4.951,0.77
+balanced,live,91,384,87.22,4.605,0.361
+balanced,code2,91,384,89.95,4.479,0.557
+balanced,chat,92,320,84.02,4.011,0.247
+balanced,code,92,600,120.0,5.153,0.757
+balanced,live,92,384,99.15,4.037,0.386
+balanced,code2,92,384,95.82,4.208,0.557
+balanced,chat,93,320,86.13,3.882,0.241
+balanced,code,93,600,111.4,5.581,0.743
+balanced,live,93,384,87.02,4.563,0.361
+balanced,code2,93,384,87.48,4.635,0.483

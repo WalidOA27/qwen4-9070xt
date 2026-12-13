@@ -1,0 +1,13 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+*.log
+*.jsonl
+*.safetensors
+*.gguf
+*.bin
+.cache/
+models/
+runtime/
+local/
