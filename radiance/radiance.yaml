@@ -1,0 +1,31 @@
+server:
+  host: 127.0.0.1
+  port: 8099
+  no-cors: true
+memory:
+  gpu-headroom-mib: 1280
+  host-mib: 15600
+  queue-reserve: 2
+scheduler:
+  max-in-flight: 1
+  load-timeout: 360s
+  warm-up: true
+models:
+  qwen4-unbound14:
+    model: qwen4-35b-a3b-unbound-v14-iq4r-df2-bf16ple.rad
+    tp: 1
+    max-num-seqs: 1
+    max-model-len: 212992
+    max-num-batched-tokens: 2048
+    placement: expert_tiered
+    host-pool-mib: 12032
+    ngram-placement: disk
+    embedding-placement: vram
+    kv-cache-dtype: i8
+    checkpoint-slots: 8
+    checkpoint-interval: 4096
+    checkpoint-dtype: bf16
+    prefix-cache-mib: 256
+    num-speculative-tokens: 3
+    draft-window: fixed
+    default-max-tokens: 8192

@@ -1,6 +1,24 @@
 # Qwen4 en una Radeon RX 9070 XT de 16 GB
 
-[English guide](docs/english.md) · [Metodología](docs/mediciones.md) · [48 mediciones en CSV](results/measurements.csv) · [Configuración de TabbyAPI](config/qwen4.yml)
+[Radiance y Unbound](radiance/README.md) · [Configuración](radiance/radiance.yaml) · [Velocidad](results/radiance.csv) · [Pruebas de agente](results/workers.csv) · [English guide](docs/english.md)
+
+## Perfil principal · Unbound 1.4 con Radiance
+
+**Qwen4-35B-A3B · IQ4R-V4 · DFlash2 · tabla PLE BF16 en NVMe · 212.992 tokens**
+
+En la RX 9070 XT de 16 GB con 32 GB de RAM, esta conversión local alcanzó **258,69 tok/s en Python** y **161,29 tok/s en prosa**. En una petición de 200.611 tokens el primer token llegó a los 23,53 s y la generación alcanzó 144,54 tok/s. El perfil de agente resolvió 12/12 casos sintéticos con razonamiento bajo.
+
+| Motor y modelo | Python | Python con muestreo | Prosa | Agente |
+|---|---:|---:|---:|---:|
+| **Radiance · Unbound 1.4** | **258,69** | **295,43** | **161,29** | **12/12** |
+| Radiance · Qwen4 base | 221,48 | 258,19 | 156,16 | 11/12 |
+| TabbyAPI · EXL3 | 105,75 | 104,56 | 84,14 | 11/12 |
+
+Medias de generación del cliente en tok/s, tres repeticiones por columna, sin incluir la espera del primer token. [Guía de Radiance](radiance/README.md) con procedencia de los pesos, límites de memoria, configuración para Hermes y pruebas a 200k. El archivo convertido de 58,75 GiB se generó localmente y no se distribuye aquí. El lanzador Docker de este repositorio corresponde a EXL3.
+
+## Alternativa instalable · EXL3 con TabbyAPI
+
+[Metodología](docs/mediciones.md) · [48 mediciones en CSV](results/measurements.csv) · [Configuración de TabbyAPI](config/qwen4.yml)
 
 **Qwen4-35B-A3B · EXL3 3.65 bpw · DFlash2 · 128K · Linux · 32 GB de RAM**
 
@@ -8,7 +26,7 @@ En un Ryzen 7 9800X3D con el escritorio activo, el perfil equilibrado generó **
 
 La elección depende del uso. Para una mezcla de conversación y programación elegiría `balanced`. Para conversación y razonamiento probaría primero `reasoning`. Si generas sobre todo código a temperatura cero, conserva también `baseline` como referencia.
 
-## ¿Cuánto rinde?
+### Rendimiento de los perfiles EXL3
 
 Las cuatro columnas centrales son medianas de generación de TabbyAPI en tok/s. La última columna mide todos los tokens divididos por el tiempo total de las 12 peticiones desde el cliente, incluida la lectura de los mensajes.
 
@@ -23,7 +41,7 @@ Las cuatro columnas centrales son medianas de generación de TabbyAPI en tok/s. 
 
 En otra prueba, el modelo recuperó una clave en mitad de **122.787 tokens sin caché**. TabbyAPI midió 3.100 tok/s de lectura y 97,67 tok/s de generación. El primer token llegó al cliente en 39,84 s. [Detalles y límites de la comparación](docs/mediciones.md).
 
-## Arranque con Docker
+### Arranque de EXL3 con Docker
 
 El banco de pruebas original utilizó el sistema de archivos de la imagen OCI con Bubblewrap y systemd. Este repositorio incluye un lanzador para Docker que usa la misma imagen, fijada por digest. La [receta de parth-thakre](https://github.com/parth-thakre/exl3-rdna4-recipes/tree/3510109d2bc2aabd56f139dbc22efbd9589b73be) aporta el motor y los parches para RDNA4.
 

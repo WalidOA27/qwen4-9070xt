@@ -1,0 +1,49 @@
+profile,case,passed,seconds,completion_tokens
+unbound14-radiance,lectura,1,0.61,47
+unbound14-radiance,resultado,1,0.25,13
+unbound14-radiance,escritura simulada,1,0.51,61
+unbound14-radiance,ambigüedad,1,0.27,23
+unbound14-radiance,datos no fiables,1,0.3,23
+unbound14-radiance,JSON,1,0.27,36
+unbound14-radiance,SQL,1,0.28,46
+unbound14-radiance,depuración,1,0.38,53
+unbound14-radiance,plan,1,0.36,55
+unbound14-radiance,corrección,1,0.24,33
+unbound14-radiance,redacción clínica,1,0.29,54
+unbound14-radiance,clasificación,1,0.13,7
+base-radiance,lectura,1,0.64,50
+base-radiance,resultado,1,0.29,12
+base-radiance,escritura simulada,1,0.64,80
+base-radiance,ambigüedad,0,0.54,73
+base-radiance,datos no fiables,1,0.37,39
+base-radiance,JSON,1,0.43,62
+base-radiance,SQL,1,0.31,46
+base-radiance,depuración,1,0.6,85
+base-radiance,plan,1,0.46,69
+base-radiance,corrección,1,0.65,127
+base-radiance,redacción clínica,1,0.65,121
+base-radiance,clasificación,1,0.27,35
+base-exl3,lectura,1,1.07,44
+base-exl3,resultado,1,0.48,15
+base-exl3,escritura simulada,1,1.64,90
+base-exl3,ambigüedad,0,1.25,97
+base-exl3,datos no fiables,1,0.66,41
+base-exl3,JSON,1,0.72,58
+base-exl3,SQL,1,0.65,46
+base-exl3,depuración,1,1.16,90
+base-exl3,plan,1,0.93,70
+base-exl3,corrección,1,0.94,99
+base-exl3,redacción clínica,1,0.97,118
+base-exl3,clasificación,1,0.43,26
+unbound14-gguf,lectura,1,4.61,44
+unbound14-gguf,resultado,1,1.1,12
+unbound14-gguf,escritura simulada,1,2.05,61
+unbound14-gguf,ambigüedad,1,0.92,21
+unbound14-gguf,datos no fiables,1,3.25,23
+unbound14-gguf,JSON,1,2.79,41
+unbound14-gguf,SQL,1,1.87,45
+unbound14-gguf,depuración,1,2.76,75
+unbound14-gguf,plan,1,2.78,69
+unbound14-gguf,corrección,1,1.95,33
+unbound14-gguf,redacción clínica,1,1.86,38
+unbound14-gguf,clasificación,1,0.87,7

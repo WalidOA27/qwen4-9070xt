@@ -2,6 +2,12 @@
 
 [Spanish guide](../README.md) · [Raw metrics](../results/measurements.csv) · [TabbyAPI config](../config/qwen4.yml) · [Upstream recipe](https://github.com/parth-thakre/exl3-rdna4-recipes/tree/3510109d2bc2aabd56f139dbc22efbd9589b73be)
 
+## Primary profile · Unbound 1.4 on Radiance
+
+The [Radiance profile](../radiance/README.md) runs a local Qwen4-35B-A3B Unbound 1.4 conversion with IQ4R-V4 experts, DFlash2 and the original BF16 PLE table streamed from NVMe. The 212,992-token window fits one active sequence. On this desktop we measured **258.69 tokens/s for Python** and **161.29 for prose** after the first token. A single 200,611-token prompt took 23.53 seconds to first token and decoded at 144.54 tokens/s. See [per-request measurements](../results/radiance.csv) and [agent tests](../results/workers.csv). The converted weights are local to the test machine. This repository provides the configuration and test clients. The Docker launcher below is for EXL3.
+
+## Alternative · EXL3 on TabbyAPI
+
 A 16 GB RX 9070 XT and a Ryzen 7 9800X3D with 32 GB of RAM generated 5,064 tokens in 55.09 seconds across 12 local requests. That is **91.92 tokens/s end to end**, up from 73.96 with the previous settings. The desktop remained active. The model was Qwen4-35B-A3B EXL3 3.65 bpw with a BF16 DFlash2 draft model.
 
 | Profile | Spanish chat | Python LRU | Reasoning | Python dates | Total time |

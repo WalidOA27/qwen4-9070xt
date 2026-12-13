@@ -11,3 +11,5 @@ __pycache__/
 models/
 runtime/
 local/
+*.rad
+radiance/logs/
